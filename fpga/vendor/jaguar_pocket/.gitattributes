@@ -1,0 +1,4 @@
+xilinx/** -text
+netsim/** -text
+timing/** -text
+sim/run-blkcache-scan-tb.sh text eol=lf

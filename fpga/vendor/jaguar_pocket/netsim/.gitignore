@@ -1,0 +1,4 @@
+local/
+# generated for the routed netlist of an older trial build
+monitors.svh
+rtlmon/

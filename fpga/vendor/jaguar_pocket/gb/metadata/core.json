@@ -1,0 +1,17 @@
+{
+  "min_firmware": "1.0.3",
+  "metadata": {
+    "id": "Retro-Bub.Jaguar",
+    "name": "Atari Jaguar",
+    "author": "MiSTer, mmnbass, Florin",
+    "version": "0.1.0",
+    "description": "Atari Jaguar for rev2, cartridge games. Port of the MiSTer core by way of the Analogue Pocket port.",
+    "release_date": "2026-12-04"
+  },
+  "bitstreams": [
+    {
+      "target": "gamebub_rev2",
+      "filename": "jaguar-gamebub_rev2.bit"
+    }
+  ]
+}

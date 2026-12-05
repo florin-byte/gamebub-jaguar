@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "id": 0,
+      "label": "Cartridge",
+      "extensions": [
+        "j64",
+        "jag",
+        "rom"
+      ],
+      "user_selected": true,
+      "optional": true,
+      "read_only": true,
+      "address": "0x10000000",
+      "max_size": "0x600000",
+      "max_transfer_speed": 2500
+    },
+    {
+      "id": 1,
+      "label": "BIOS",
+      "filename": "jagboot.rom",
+      "optional": false,
+      "read_only": true,
+      "address": "0x20000000",
+      "exact_size": "0x20000",
+      "max_transfer_speed": 2500
+    },
+    {
+      "id": 2,
+      "label": "EEPROM save",
+      "extensions": [
+        "sav"
+      ],
+      "dependent_on_0": true,
+      "optional": true,
+      "initialize": true,
+      "address": "0x30000000",
+      "exact_size": "0x800",
+      "max_size": "0x800",
+      "max_transfer_speed": 2500
+    }
+  ]
+}
