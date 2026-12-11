@@ -7,7 +7,7 @@ import net.gamebub.framework.interface._
 import platform.handheld.HandheldTop
 import xilinx.{MMCM, BUFG}
 
-/** Cartridge-only Jaguar integration for GameBub rev2. */
+/** Cartridge-only Jaguar integration for GameBub rev2 and rev4. */
 class JaguarCore extends Module with Core {
   private val vco = 850000000.0
   // Forwarded SDRAM clock: its own MMCM output. The controller issues READ at its edge 0, the chip
@@ -20,7 +20,10 @@ class JaguarCore extends Module with Core {
   private val sdramPhaseDegrees = 202.5
   private val period = 1.0 / (59.94 * 106250000.0 / (1170000000.0 / 11))
   private val displayDivider = (vco / ClocksV0.getClockDisplayHz(period)._1).floor.toInt
-  require(HandheldTop.argRevision.toInt == 2, "Jaguar integration currently supports rev2 only")
+  // rev4 has the same SDRAM chip type (two on one bus: the platform holds the second off). The clock phase
+  // is the rev2 one; it has not been measured on a rev4 board.
+  private val boardRev = HandheldTop.argRevision.toInt
+  require(boardRev == 2 || boardRev == 4, "Jaguar integration supports rev2 and rev4 only")
   HandheldTop.overlayFullDepth = false
   val io = IO(new Bundle {
     val clocks = new ClocksV0(106250000, (vco / displayDivider).toInt, 170000000)
@@ -91,7 +94,7 @@ class JaguarCore extends Module with Core {
   io.sdram.dataDir := shell.io.sdram_dq_oe // SdramV0 and top.sv: true drives the pins.
   io.sdram.dqm := shell.io.sdram_dqm
   io.sdram.cke := shell.io.sdram_cke.asUInt
-  io.sdram.cs := 0.U // The core controller permanently selects the only rev2 chip.
+  io.sdram.cs := 0.U // The core controller permanently selects chip 0 (the only one on rev2).
   io.sdram.ras := shell.io.sdram_ras_n
   io.sdram.cas := shell.io.sdram_cas_n
   io.sdram.we := shell.io.sdram_we_n

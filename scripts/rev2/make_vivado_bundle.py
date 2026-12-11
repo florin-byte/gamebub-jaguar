@@ -169,12 +169,12 @@ CORE_SETTINGS = {
 CORE_SETTINGS["net.gamebub.core.saturnshell.SaturnCore"] = {"defines": ["LIGHT_SATURN"]}
 CORE_SETTINGS["net.gamebub.core.saturnshell.SaturnShellCore"] = CORE_SETTINGS["net.gamebub.core.saturnshell.SaturnCore"]
 # Atari Jaguar (vendor/jaguar_pocket): the defines of xilinx/files.f plus the GameBub boundary ones. The rev2
-# FPGA is speed grade -2; the other cores keep the target's part.
+# FPGA is speed grade -2; rev4 and the other cores keep the target's part.
 CORE_SETTINGS["net.gamebub.core.jaguar.JaguarCore"] = {
     "defines": ["NO_JAGUAR_CD", "POCKET_JERRY_WDATA_V3", "POCKET_DRAMINIT", "FAST_CLOCK",
                 "GAMEBUB_BLIT_STROBE_P2", "GAMEBUB_BLIT_WD_REG", "GAMEBUB_SPLIT_DQ", "GAMEBUB_SDRAM_CLK", "GAMEBUB_CACHE_SWITCH", "GAMEBUB_FILL_TAG", "GAMEBUB_HIT_ONTIME", "GAMEBUB_REQ_LATCH", "GAMEBUB_RD_HANDSHAKE", "GAMEBUB_BLIT_NOHIT"],
     "int_defines": {"GAMEBUB_CACHE_SLOTS": 4},
-    "part": "xc7a100tcsg324-2",
+    "parts": {"gamebub_rev2": "xc7a100tcsg324-2"},
 }
 STRATEGY_FOR_DIRECTIVE = {"Explore": "Performance_Explore"}
 
@@ -322,7 +322,7 @@ def main() -> None:
             **{name: {"datatype": "int", "paramtype": "vlogdefine", "default": value}
                for name, value in settings.get("int_defines", {}).items()},
         },
-        "tool_options": {"vivado": {"part": settings.get("part", target.part)}},
+        "tool_options": {"vivado": {"part": settings.get("parts", {}).get(target.name, target.part)}},
     }
     get_edatool("vivado")(edam=edam, work_root=str(bundle)).configure()
 

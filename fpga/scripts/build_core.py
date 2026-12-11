@@ -133,8 +133,6 @@ def build(
 
     jaguar = core_class == "net.gamebub.core.jaguar.JaguarCore"
     if jaguar:
-        if target.name != "gamebub_rev2":
-            raise ValueError("Jaguar integration currently supports rev2 only")
         microcode = project_root / "vendor/jaguar_pocket/rtl/upstream/nuked-68k"
         destination = build_root / "rtl/upstream/nuked-68k"
         destination.mkdir(parents=True, exist_ok=True)
@@ -216,7 +214,7 @@ def build(
         "toplevel": target.top_module,
         "files": files,
         "parameters": parameters,
-        "tool_options": {"vivado": {"part": "xc7a100tcsg324-2" if jaguar else target.part}},
+        "tool_options": {"vivado": {"part": "xc7a100tcsg324-2" if jaguar and target.name == "gamebub_rev2" else target.part}},
     }
     backend = get_edatool("vivado")(edam=edam, work_root=build_root)
     backend.configure()
