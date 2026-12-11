@@ -573,8 +573,8 @@ module m68kcpu
 	reg [67:0] w529;
 	//reg [271:0] ucode[0:33];
 	//reg [271:0] ncode[0:83];
-	(* ram_style = "block" *) reg [271:0] ucode[0:63];
-	(* ram_style = "block" *) reg [271:0] ncode[0:255];
+	(* rom_style = "distributed" *) reg [271:0] ucode[0:63];
+	(* rom_style = "distributed" *) reg [271:0] ncode[0:255];
 	reg [15:0] w530;
 	wire [170:0] a0_pla;
 	reg [164:20] a0_pla_mem;
