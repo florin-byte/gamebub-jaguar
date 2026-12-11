@@ -214,7 +214,7 @@ def build(
         "toplevel": target.top_module,
         "files": files,
         "parameters": parameters,
-        "tool_options": {"vivado": {"part": "xc7a100tcsg324-2" if jaguar and target.name == "gamebub_rev2" else target.part}},
+        "tool_options": {"vivado": {"part": "xc7a100tcsg324-2" if jaguar else target.part}},
     }
     backend = get_edatool("vivado")(edam=edam, work_root=build_root)
     backend.configure()
