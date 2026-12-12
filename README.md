@@ -9,8 +9,8 @@ the original Tom and Jerry chips, and I started from the Analogue Pocket port of
 [openfpga-Jaguar](https://github.com/mmnbass/openfpga-Jaguar) by mmnbass. What I did is the port to the Game Bub and
 the work to make it run correctly there. It is not an official Game Bub core.
 
-**It runs on rev2 only.** On rev4 it does not fit for now: the core uses 134 of the FPGA's 135 block RAMs, and the
-rev4 menu needs three.
+**It runs on rev2 and, since v0.2.0, on rev4.** I have no rev4, so the rev4 build has not been run on a console;
+the rev2 build is the one I play on.
 
 **It needs my firmware**, [Retro Bub firmware](https://github.com/florin-byte/retrobub-firmware) v0.6.0 or
 newer. I have not tried it with the official firmware.
@@ -71,6 +71,15 @@ The Jaguar pad also has a keypad of twelve keys. Hold Select and press:
 | 7, 8, 9 | Down, B, R |
 | 0, \*, # | L, Start, L2 |
 
+## Update v0.2.0 (12 Dec 2026)
+
+- **A rev4 build.** Until now the core used 134 of the FPGA's 135 block RAMs and the rev4 menu needs three more.
+  The two microcode tables of the 68000 were in block RAM; they are now in logic, which frees eight blocks. The core
+  uses 126 block RAMs on rev2 and 129 on rev4. Nothing in the console's behaviour changes: the test bench gives the
+  same frames as before, with the BIOS and with a game.
+- New rev2 bitstream from the same sources.
+- Both builds use the `-2` speed grade of the FPGA, which is the part on the boards.
+
 ## What is new compared with the Pocket core
 
 The console inside is the same. The work was around it:
@@ -109,9 +118,11 @@ This is the direct flow of my other cores with one step added. The Jaguar here r
 than its own, and most of its registers load in one quarter of it only. The added step works out, from the netlist
 being built, how many clocks each path really has, and tells Vivado.
 
-With `set_param general.maxThreads 8` before it, a build takes about 45 minutes. The released build: setup slack
-+0.001 ns, hold slack +0.049 ns, 134 of 135 block RAMs. The margin is small, so a different Vivado version may need
-another try.
+For rev4 use `--target gamebub_rev4` and `jaguar-gamebub_rev4` in the two commands.
+
+With `set_param general.maxThreads 8` before it, a build takes about 45 minutes. The released builds: rev2 setup
+slack +0.039 ns, hold slack +0.058 ns, 126 of 135 block RAMs; rev4 setup slack +0.087 ns, hold slack +0.061 ns, 129
+of 135. The margin is small, so a different Vivado version may need another try.
 
 Where things are:
 
