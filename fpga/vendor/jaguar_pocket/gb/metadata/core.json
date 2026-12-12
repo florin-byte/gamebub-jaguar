@@ -5,10 +5,14 @@
     "name": "Atari Jaguar",
     "author": "MiSTer, mmnbass, Florin",
     "version": "0.1.0",
-    "description": "Atari Jaguar for rev2, cartridge games. Port of the MiSTer core by way of the Analogue Pocket port.",
+    "description": "Atari Jaguar for rev2 and rev4, cartridge games. Port of the MiSTer core by way of the Analogue Pocket port.",
     "release_date": "2026-12-04"
   },
   "bitstreams": [
+    {
+      "target": "gamebub_rev4",
+      "filename": "jaguar-gamebub_rev4.bit"
+    },
     {
       "target": "gamebub_rev2",
       "filename": "jaguar-gamebub_rev2.bit"
