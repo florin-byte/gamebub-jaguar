@@ -12,8 +12,9 @@ the work to make it run correctly there. It is not an official Game Bub core.
 **It runs on rev2 and, since v0.2.0, on rev4.** I have no rev4, so the rev4 build has not been run on a console;
 the rev2 build is the one I play on.
 
-**It needs my firmware**, [Retro Bub firmware](https://github.com/florin-byte/retrobub-firmware) v0.6.0 or
-newer. I have not tried it with the official firmware.
+**Firmware:** I run it on my [Retro Bub firmware](https://github.com/florin-byte/retrobub-firmware) v0.6.0. The
+core's files follow the checks of the official Game Bub firmware (1.0.3 or newer) and the core uses nothing that only
+my firmware has, so I think it works there too, but I have not tried it.
 
 If you only want to play, take the zip from the [releases](../../releases), you don't need to build anything.
 
@@ -47,7 +48,8 @@ If a game does not work, please tell me which one and what happens.
 
 ## Install
 
-1. Install [Retro Bub firmware](https://github.com/florin-byte/retrobub-firmware) v0.6.0 or newer.
+1. Have the official Game Bub firmware 1.0.3 or newer (not tried by me), or
+   [Retro Bub firmware](https://github.com/florin-byte/retrobub-firmware) v0.6.0 or newer.
 2. Copy the folder from the zip to the SD card as `cores/Retro-Bub.Jaguar/` (`core.json`, `files.json`,
    `settings.json` and `jaguar-gamebub_rev2.bit`).
 3. Put a Jaguar BIOS in the same folder, named `jagboot.rom` (128 KB). It is not included.
